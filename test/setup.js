@@ -72,6 +72,9 @@ if (typeof window !== 'undefined') {
 					return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) };
 				},
 				putImageData() {},
+				createLinearGradient() {
+					return { addColorStop() {} };
+				},
 			};
 		};
 	}
