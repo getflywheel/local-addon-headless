@@ -89,6 +89,36 @@ describe('bundled npm runtime smoke', () => {
 		);
 		expect(fs.existsSync(path.join(pkgDir, packInfo[0].filename))).toBe(true);
 
+		// Exercises bundled npm's offline install pipeline (arborist, pacote, tar extraction).
+		const consumerDir = path.join(tempDir, 'consumer-app');
+		fs.ensureDirSync(consumerDir);
+		fs.writeJsonSync(path.join(consumerDir, 'package.json'), {
+			name: 'headless-npm-install-consumer',
+			version: '1.0.0',
+			private: true,
+		});
+
+		const tarballPath = path.join(pkgDir, packInfo[0].filename);
+		const installResult = spawnSync(
+			process.execPath,
+			[npmCliPath, 'install', '--offline', '--no-audit', '--no-fund', tarballPath],
+			{
+				cwd: consumerDir,
+				env,
+				encoding: 'utf8',
+			},
+		);
+
+		expect(installResult.status).toBe(0);
+		const installedPkgEntry = path.join(
+			consumerDir,
+			'node_modules',
+			'headless-npm-smoke-fixture',
+			'index.js',
+		);
+		expect(fs.existsSync(installedPkgEntry)).toBe(true);
+		expect(require(installedPkgEntry)).toBe('ok');
+
 		// Exercises bundled npm's script spawning (`@npmcli/run-script` / `cross-spawn`).
 		const runResult = spawnSync(process.execPath, [npmCliPath, 'run', '--silent', 'smoke-spawn'], {
 			cwd: pkgDir,
