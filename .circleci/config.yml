@@ -1,0 +1,37 @@
+version: 2.1
+
+# Contract and smoke tests for the built add-on.
+#
+# Runs on every PR (including Dependabot) so dependency bumps are gated on the
+# add-on installing with a frozen lockfile, compiling lib/{main,renderer,terminal}.js,
+# and passing contract and bundled npm smoke tests. The Local runtime and Electron
+# are mocked; real @getflywheel/local-components, React, MobX, xterm, and bundled
+# npm are exercised. See test/.
+jobs:
+  test:
+    docker:
+      - image: cimg/node:22.17
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - v1-deps-{{ checksum "yarn.lock" }}
+            - v1-deps-
+      - run:
+          name: Install dependencies
+          command: yarn install --frozen-lockfile
+      - save_cache:
+          key: v1-deps-{{ checksum "yarn.lock" }}
+          paths:
+            - node_modules
+      - run:
+          name: Build add-on
+          command: yarn build
+      - run:
+          name: Run tests
+          command: yarn test --ci
+
+workflows:
+  test:
+    jobs:
+      - test
