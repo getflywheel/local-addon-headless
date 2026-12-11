@@ -19,8 +19,8 @@
 		"skipLibCheck": true
 	},
 	"exclude": [
+		"test",
 		"src/**/*.test.ts",
-		"src/test",
 		"src/renderer",
 		"src/renderer.tsx"
 	],
