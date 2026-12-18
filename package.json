@@ -71,7 +71,7 @@
 		"react-dom": "^16.10.2",
 		"react-router-dom": "^5.1.2",
 		"recursive-readdir": "^2.2.2",
-		"tough-cookie": "^4.1.3"
+		"tough-cookie": "^6.1.0"
 	},
 	"bundledDependencies": [
 		"@getflywheel/local-components",
@@ -98,7 +98,7 @@
 		"src/renderer/_browserWindows/local-logo-background.png"
 	],
 	"resolutions": {
-		"tough-cookie": "^4.1.3",
+		"tough-cookie": "^6.1.0",
 		"braces": "^3.0.3",
 		"micromatch": "^4.0.8",
 		"trim": "^0.0.3",
